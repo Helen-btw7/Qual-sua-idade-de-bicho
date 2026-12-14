@@ -1,10 +1,25 @@
 :root {
-  --fundo: #fde6c8;
+ --fundo: #fde6c8;
   --cartao: #ffffff;
   --titulo: #b85c0f;
   --laranja: #ff8c1a;
   --laranja-escuro: #b85c0f;
   --texto: #1a1a1a;
+  --campo-fundo: #ffffff;
+  --resultado-fundo: #fff1dc;
+  --sombra: rgba(120, 70, 20, 0.18);
+}
+
+:root.escuro {
+  --fundo: #1f1a16;
+  --cartao: #2b241e;
+  --titulo: #ffb066;
+  --laranja: #ff8c1a;
+  --laranja-escuro: #a34f0c;
+  --texto: #f5ece2;
+  --campo-fundo: #1f1a16;
+  --resultado-fundo: #3a2f26;
+  --sombra: rgba(0, 0, 0, 0.5);
 }
 
 body {
@@ -12,8 +27,9 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  flex-direction: column;     
+  align-items: center;        
+  justify-content: flex-start;
   padding: clamp(16px, 4vw, 48px) 16px;
   background-color: var(--fundo);
   color: var(--texto);
@@ -26,7 +42,7 @@ body {
   padding: clamp(24px, 6vw, 48px) clamp(16px, 5vw, 36px) clamp(24px, 5vw, 36px);
   background-color: var(--cartao);
   border-radius: clamp(20px, 4vw, 30px);
-  box-shadow: 0 16px 32px rgba(120, 70, 20, 0.18);
+  box-shadow: 0 16px 32px var(--sombra);
   text-align: center;
 }
 
@@ -55,6 +71,7 @@ p {
   font-size: 1.5rem;
   text-align: center;
   color: var(--texto);
+  background-color: var(--campo-fundo);
 }
 
 .campo:focus-visible {
@@ -106,9 +123,9 @@ p {
 #resultado {
   margin: 28px 0 0;
   padding: 16px 20px;
-  background-color: #fff1dc;
+  background-color: var(--resultado-fundo);
+  color: var(--titulo); 
   border-radius: 14px;
-  color: var(--laranja-escuro);
   font-size: clamp(1.05rem, 4vw, 1.35rem);
   font-weight: bold;
   line-height: 1.3;
@@ -118,15 +135,26 @@ p {
   display: none;
 }
 
-@media (max-width: 520px) {
-  .animais {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-  }
+.tema {
+  align-self: flex-end;      
+  margin-bottom: 16px;        
+  padding: 10px 16px;
+  border: none;
+  border-radius: 14px;
+  background-color: var(--laranja);
+  box-shadow: 0 4px 0 var(--laranja-escuro);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
 }
 
-@media (max-width: 320px) {
-  .animais {
-    grid-template-columns: 1fr;
-  }
+.tema:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--laranja-escuro);
+}
+
+.tema:focus-visible {
+  outline: 3px solid var(--laranja-escuro);
+  outline-offset: 3px;
 }

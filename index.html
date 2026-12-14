@@ -6,9 +6,13 @@
     <title>Idade de bicho</title>
     <link rel="stylesheet" href="reset.css" />
     <link rel="stylesheet" href="style.css" />
-    <script src="script.js"></script>
+
   </head>
   <body>
+    <button class="tema" type="button" id="botao-tema" aria-label="Alternar entre tema escuro e claro" onclick="trocarTema()">
+      🌙 Escuro
+    </button>
+
     <div class="cartao">
       <h1>🐾 Qual a sua idade de bicho?</h1>
 
@@ -74,5 +78,7 @@
       <p id="resultado"></p>
       <ul id="historico"></ul>
     </div>
+
+    <script src="script.js"></script>
   </body>
 </html>
