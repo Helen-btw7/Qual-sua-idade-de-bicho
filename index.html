@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Idade de bicho</title>
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+
+  <div class="cartao">
+    <h1>
+     🐾 Qual a sua idade de bicho?
+    </h1>
+
+    <p>Quantos anos você tem?</p>
+
+    <input
+      class="campo"
+      type="number"
+      id="idade"
+      name="idade"
+      min="0"
+      max="120"
+      inputmode="numeric"
+    >
+
+    <p>Escolha um animal:</p>
+
+    <div class="botoes" role="group" aria-labelledby="legenda-animais">
+      <button class="animal" type="button"><span aria-hidden="true">🐕</span> Cachorro</button>
+      <button class="animal" type="button"><span aria-hidden="true">🐈</span> Gato</button>
+      <button class="animal" type="button"><span aria-hidden="true">🐇</span> Coelho</button>
+      <button class="animal" type="button"><span aria-hidden="true">🐹</span> Hamster</button>
+      <button class="animal" type="button"><span aria-hidden="true">🐎</span> Cavalo</button>
+      <button class="animal" type="button"><span aria-hidden="true">🐢</span> Tartaruga</button>
+    </div>
+
+    <p id="result"></p>
+    <ul id="historico"></ul>
+  
+  </div>
+
+</body>
+</html>
